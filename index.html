@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Shop – Redirecting...</title>
+  <style>
+    /* Set font and center content vertically and horizontally */
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center; 
+      align-items: center;     /* Vertical center */
+      height: 100vh;           
+      background: #f8f9fa;     
+      color: #333;            
+    }
+    p {
+  font-size: 1.2rem;
+  animation: fade 1s infinite alternate;
+}
+@keyframes fade {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+  </style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const user = localStorage.getItem('loggedIn'); // یا isLoggedIn
+  if (user) {
+    window.location.href = 'home.html';
+  } else {
+    window.location.href = 'login.html';
+  }
+});
+</script>
+
+</head>
+<body>
+  <!-- Display a short message while redirecting -->
+  <p>Redirecting to your page, please wait...</p>
+</body>
+</html>

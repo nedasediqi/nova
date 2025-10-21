@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+   <meta name="description" content="Nova Shop - Explore stylish T-Shirts, Shoes, Bags, and Jackets. Shop securely and enjoy exclusive deals.">
+<meta name="keywords" content="Nova Shop, T-Shirts, Shoes, Bags, Jackets, Online Shopping">
+<meta property="og:title" content="Nova Shop - Home">
+<meta property="og:description" content="Discover stylish products and latest collections at Nova Shop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/preview.png">
+
+  <title>Nova Shop - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Loading message style */
+    #loading { text-align: center; padding: 2rem; font-weight: bold; }
+    /* Error message style */
+    #error { color: red; text-align: center; padding: 2rem; }
+    /* Back to Top button style */
+    #backToTopBtn { position: fixed; bottom: 20px; right: 20px; display: none; z-index: 99; }
+  </style>
+</head>
+<body>
+
+<!-- Authentication check -->
+<script src="js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // --- Check if user is logged in ---
+    if (localStorage.getItem('loggedIn') !== 'true') {
+        // Store current page for redirect after login
+        sessionStorage.setItem('post_login_redirect', window.location.href);
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // --- Show welcome message once ---
+    if(!sessionStorage.getItem('welcomeShown')){
+        alert(`Welcome to Nova, ${localStorage.getItem('username')}!`);
+        sessionStorage.setItem('welcomeShown', 'true');
+    }
+
+    // --- Update cart count dynamically ---
+    const cartCount = document.getElementById("cart-count");
+    if(cartCount){
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cartCount.textContent = cart.length;
+    }
+
+    // --- Setup logout button ---
+    const userAuthLink = document.getElementById('userAuthLink');
+    if(userAuthLink){
+        userAuthLink.innerHTML = '<a class="nav-link" href="#" id="logoutBtn">Logout</a>';
+        document.getElementById('logoutBtn').addEventListener('click', function(e){
+            e.preventDefault();
+            // Logout
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('cart');
+            sessionStorage.removeItem('welcomeShown');
+            window.location.href = 'login.html';
+        });
+    }
+});
+</script>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow sticky-top">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold fs-4" href="home.html" style="display: flex; align-items: flex-start; gap:6px;">
+      <img src="images/logo.png" alt="Nova Logo" height="50">
+      <span style="margin-top: 10px; font-size:35px;">ova</span>
+    </a>
+
+    <!-- Mobile toggler button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+        <!-- Categories dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item category-link" href="#" data-category="T-Shirts">T-Shirts</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Shoes">Shoes</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Bags">Bags</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Jackets">Jackets</a></li>
+          </ul>
+        </li>
+
+        <!-- Cart icon with dynamic count -->
+        <li class="nav-item ms-3">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="fa-solid fa-cart-shopping fs-5"></i>
+            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </a>
+        </li>
+
+        <!-- User authentication link -->
+        <li class="nav-item ms-3" id="userAuthLink">
+          <a class="nav-link" href="#" id="logoutBtn">Log out</a>
+        </li>
+
+        <!-- Dark mode toggle button -->
+        <li class="nav-item ms-3">
+          <button id="darkModeToggle" class="darkmode-btn" aria-label="Toggle dark mode">🌙</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero / Carousel Section -->
+<section class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Hero text content -->
+      <div class="col-md-6">
+        <h1>New Collection 2025</h1>
+        <p>Discover our latest arrivals and exclusive deals</p>
+        <a href="#productsContainer" class="btn btn-hero">Shop Now</a>
+      </div>
+      <!-- Carousel images -->
+      <div class="col-md-6">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/tshirt5.jpg" class="d-block w-100 rounded" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+              <img src="images/bag4.jpg" class="d-block w-100 rounded" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+              <img src="images/shoes10.jpg" class="d-block w-100 rounded" alt="Slide 3">
+            </div>
+          </div>
+          <!-- Carousel controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filters Section -->
+<section class="py-4">
+  <div class="container">
+    <div class="row mb-3">
+      <!-- Search input -->
+      <div class="col-md-4">
+<label for="searchInput" class="visually-hidden">Search products</label>
+<input type="text" class="form-control" id="searchInput" placeholder="Search products...">
+      </div>
+      <!-- Category filter -->
+      <div class="col-md-4">
+        <select id="filterCategory" class="form-select">
+          <option value="all">All Categories</option>
+          <option value="T-Shirts">T-Shirts</option>
+          <option value="Shoes">Shoes</option>
+          <option value="Bags">Bags</option>
+          <option value="Jackets">Jackets</option>
+        </select>
+      </div>
+      <!-- Price sort -->
+      <div class="col-md-4">
+        <select id="sortPrice" class="form-select">
+          <option value="default">Sort by Price</option>
+          <option value="asc">Low to High</option>
+          <option value="desc">High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading and error messages -->
+    <div id="loading">Loading products...</div>
+    <div id="error"></div>
+
+    <!-- Products container for dynamic product cards -->
+    <div class="row" id="productsContainer"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4" style="background-color: #5a735a; color: #ffffff;">
+  <div class="container">
+    <div class="row">
+      <!-- About section -->
+      <div class="col-md-4 mb-3">
+        <h5>About Nova</h5>
+        <p>Nova Shop brings you stylish, high-quality products for every occasion.</p>
+      </div>
+      <!-- Quick links -->
+      <div class="col-md-4 mb-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="home.html" class="text-light text-decoration-none">Home</a></li>
+          <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+          <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+          <li><a href="checkout.html" class="text-light text-decoration-none">Checkout</a></li>
+        </ul>
+      </div>
+      <!-- Contact info -->
+      <div class="col-md-4 mb-3">
+        <h5>Contact Us</h5>
+        <p>Email: neda@nova.com</p>
+        <p>Phone: +123 456 789</p>
+        <p>Address: 123 Main Street, City</p>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <small>&copy; 2025 Nova Shop by Neda Sediqi. <br> All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top button -->
+<button id="backToTopBtn" title="Go to top" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS & main scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

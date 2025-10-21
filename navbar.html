@@ -1,0 +1,104 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Brand / Logo -->
+    <a class="navbar-brand" href="index.html">
+      <img src="images/logo.png" alt="ova Logo" height="50">
+    </a>
+
+    <!-- Hamburger toggle for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- Main navigation links -->
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+        <!-- Categories dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item category-link" href="#" data-category="T-Shirts">T-Shirts</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Shoes">Shoes</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Bags">Bags</a></li>
+            <li><a class="dropdown-item category-link" href="#" data-category="Jackets">Jackets</a></li>
+          </ul>
+        </li>
+
+        <!-- Cart icon with badge -->
+        <li class="nav-item ms-3">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="fa-solid fa-cart-shopping fs-5"></i>
+            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </a>
+        </li>
+
+        <!-- Login / Logout link -->
+        <li class="nav-item ms-3" id="userAuthLink">
+          <a class="nav-link" href="login.html">log out</a>
+        </li>
+
+        <!-- Dark mode toggle button -->
+        <button id="darkModeToggle" class="darkmode-btn">🌙</button>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- JS Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS for Login / Logout and Category click -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Check if user is logged in
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const userAuthLink = document.getElementById('userAuthLink');
+
+  if (userAuthLink) {
+    if (isLoggedIn) {
+      // Show logout link
+      userAuthLink.innerHTML = `<a class="nav-link" href="#" id="logoutBtn">Logout</a>`;
+      document.getElementById('logoutBtn').addEventListener('click', e => {
+        e.preventDefault();
+        localStorage.clear(); // Clear localStorage
+        window.location.href = 'login.html'; // Redirect to login page
+      });
+    } else {
+      // Show login link
+      userAuthLink.innerHTML = `<a class="nav-link" href="login.html">Login</a>`;
+    }
+  }
+
+  // Handle category click
+  document.querySelectorAll('.category-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const category = link.dataset.category;
+      localStorage.setItem('selectedCategory', category); // Save selected category
+      window.location.href = 'index.html'; // Redirect to home page
+    });
+  });
+});
+</script>
+
+<!-- Custom CSS for sticky navbar -->
+<style>
+.navbar.sticky-top {
+  position: sticky !important; /* Keep navbar fixed on top */
+  top: 0 !important;
+  z-index: 1030 !important;
+  background-color: #fff !important;
+}
+</style>
